@@ -1,0 +1,19 @@
+/build/
+/.idea/
+/.vscode/
+.DS_Store
+**/.DS_Store
+*.class
+*.jar
+*.log
+
+# Content packs and runtime data never belong in the engine repository.
+/private/
+/research/
+/server/
+*.txt
+*.sqlite3
+*.db
+*.mca
+*.nbt
+*source-index*.json

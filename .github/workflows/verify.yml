@@ -1,4 +1,4 @@
-name: Verify
+name: 驗證
 
 on:
   push:
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Check repository boundary
+      - name: 檢查公開儲存庫邊界
         run: ./tools/check-public-tree.sh --tracked
 
       - uses: actions/setup-java@v5
@@ -21,5 +21,5 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Build and test
+      - name: 建置並測試
         run: ./build.sh

@@ -1,28 +1,28 @@
-# Persistent RPG Engine
+# 持久型角色扮演引擎
 
-A small Java 17 domain engine for persistent RPG plugins and games. It provides reusable rules for content identifiers, registries, weighted character paths, ordered progression, and cooldown tracking without bundling a specific setting, story, map, or content pack.
+這是一套以 Java 17 撰寫的輕量領域引擎，供持久型角色扮演插件與遊戲使用。它提供內容識別碼、內容註冊表、加權角色路線、順序式進度及冷卻時間等可重複使用的規則，不綁定任何特定世界觀、故事、地圖或內容包。
 
-## Included APIs
+## 提供的介面
 
-- `ContentDefinition` and `ContentRegistry` for stable, validated content IDs
-- `WeightedPath` for immutable pure or mixed character paths
-- `ProgressionStep` and `LinearProgression` for ordered campaign stages
-- `CooldownBook` for deterministic ability and event cooldowns
-- A neutral sample showing how a game can define its own roles and equipment
+- `ContentDefinition` 與 `ContentRegistry`：建立穩定且經過驗證的內容識別碼
+- `WeightedPath`：表達不可變的單一路線或混合路線
+- `ProgressionStep` 與 `LinearProgression`：管理有順序的任務或劇情階段
+- `CooldownBook`：以可測試的方式管理能力與事件冷卻時間
+- 中性範例：示範遊戲如何定義自己的角色路線與裝備
 
-The engine has no runtime dependencies and does not include a Paper plugin entry point. A game plugin owns presentation, persistence, world generation, and content definitions while using this module for shared domain rules.
+引擎沒有執行期相依套件，也不包含 Paper 插件進入點。實際遊戲插件負責畫面呈現、資料保存、世界生成與內容定義，並使用本模組處理共用領域規則。
 
-## Build
+## 建置
 
 ```bash
 ./build.sh
 ```
 
-The script compiles the engine, runs its tests, and writes `build/persistent-rpg-engine.jar`.
+腳本會編譯引擎、執行測試，並產生 `build/persistent-rpg-engine.jar`。
 
-## Integration
+## 整合方式
 
-Add the generated JAR to the compile classpath of a Java 17 project. Content remains in the consuming project:
+將產生的 JAR 加入 Java 17 專案的編譯類別路徑。內容定義仍保留在使用引擎的專案中：
 
 ```java
 record Item(String id, int power) implements ContentDefinition {}
@@ -33,14 +33,14 @@ items.register(new Item("training_blade", 4));
 WeightedPath<String> path = WeightedPath.mixed("guard", "scout", 70);
 ```
 
-The API rejects duplicate or malformed IDs and invalid path weights early, before content reaches runtime state.
+內容進入執行期狀態前，引擎會先拒絕重複或格式錯誤的識別碼，以及無效的路線比例。
 
-## Repository Boundary
+## 儲存庫邊界
 
-This repository is intentionally setting-neutral. Do not commit private content packs, source material, research notes, server data, world files, player data, or generated binaries. `tools/check-public-tree.sh` enforces the generic file-level boundary before commits and in CI.
+本儲存庫刻意保持設定中立。不得提交私有內容包、來源材料、研究筆記、伺服器資料、世界檔案、玩家資料或建置產物。`tools/check-public-tree.sh` 會在提交前及持續整合流程中檢查這項邊界。
 
-Game-specific names, dialogue, maps, quests, assets, and balancing belong in a separate content repository. Public examples must be independently written and use neutral placeholder content.
+遊戲專用名稱、對話、地圖、任務、素材與平衡數值應放在獨立的內容儲存庫。公開範例必須獨立撰寫，並只使用中性的示範內容。
 
-## License
+## 授權
 
-The engine source is available under the [MIT License](LICENSE). That license applies only to files in this repository and grants no rights to third-party settings or content loaded by a consuming project.
+引擎原始碼採用 [MIT 授權條款](LICENSE)，另提供[繁體中文參考譯本](LICENSE.zh-TW.md)。此授權只適用於本儲存庫內的檔案，不授予任何第三方世界觀或外部內容的使用權。

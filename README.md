@@ -25,8 +25,10 @@ The script compiles the engine, runs its tests, and writes `build/persistent-rpg
 Add the generated JAR to the compile classpath of a Java 17 project. Content remains in the consuming project:
 
 ```java
-ContentRegistry<ItemDefinition> items = new ContentRegistry<>();
-items.register(new ItemDefinition("training_blade", 4));
+record Item(String id, int power) implements ContentDefinition {}
+
+ContentRegistry<Item> items = new ContentRegistry<>();
+items.register(new Item("training_blade", 4));
 
 WeightedPath<String> path = WeightedPath.mixed("guard", "scout", 70);
 ```
